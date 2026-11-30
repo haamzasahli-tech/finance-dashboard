@@ -1,22 +1,16 @@
 /* ============================================================
-   CONFIGURATION — c'est le SEUL fichier à modifier.
-   ============================================================
-   MODE 'demo'  → données fictives, aucun n8n nécessaire (pour voir le design)
-   MODE 'n8n'   → vraies données depuis ton workflow n8n "PF Finance API"
+   CONFIGURATION
    ============================================================ */
 
 window.PF_CONFIG = {
-  // 1) Passe à 'n8n' quand le workflow API est installé et actif
-  mode: 'demo',
+  // Mode 'n8n' : donnees reelles depuis le workflow "PF Finance API"
+  mode: 'n8n',
 
-  // 2) L'URL de base de ton n8n (sans slash final).
-  //    Si tu utilises n8n Cloud : https://TON-NOM.app.n8n.cloud/webhook
-  //    Si n8n self-hosted    : https://ton-domaine.com/webhook
-  apiBase: 'https://YOUR-N8N-DOMAIN/webhook',
+  // URL du webhook n8n (sans slash final)
+  apiBase: 'https://n8n.nexmazlab.com/webhook',
 
-  // 3) La même valeur que la variable d'environnement PF_API_KEY côté n8n.
-  //    Laisse vide si tu n'as pas encore configuré la clé (mais ce n'est PAS sûr).
-  apiKey: '',
+  // Cle partagee avec la variable PF_API_KEY dans Coolify
+  apiKey: '4aa21a4d426f9928afd5bca3c4b35c92ca0187dc65a1aa4ee4339ab27a80d270',
 
   // Affichage
   currency: 'TND',
