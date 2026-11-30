@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Personal Finance — Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+<!-- ============ SIDEBAR ============ -->
+<aside class="sidebar" id="sidebar">
+  <div class="brand">
+    <div class="brand-mark">₣</div>
+    <div class="brand-text">
+      <strong>Mes Finances</strong>
+      <span>Personal Finance</span>
+    </div>
+  </div>
+
+  <nav class="nav">
+    <button class="nav-item is-active" data-view="overview">
+      <svg viewBox="0 0 24 24"><path d="M3 13h8V3H3v10zm0 8h8v-6H3v6zm10 0h8V11h-8v10zm0-18v6h8V3h-8z"/></svg>
+      <span>Vue d'ensemble</span>
+    </button>
+    <button class="nav-item" data-view="transactions">
+      <svg viewBox="0 0 24 24"><path d="M4 7h16v2H4V7zm0 4h16v2H4v-2zm0 4h10v2H4v-2z"/></svg>
+      <span>Transactions</span>
+    </button>
+    <button class="nav-item" data-view="accounts">
+      <svg viewBox="0 0 24 24"><path d="M4 10h16v9H4v-9zm2 2v5h2v-5H6zm4 0v5h2v-5h-2zm4 0v5h2v-5h-2zM2 8l10-6 10 6v1H2V8z"/></svg>
+      <span>Comptes</span>
+    </button>
+    <button class="nav-item" data-view="cards">
+      <svg viewBox="0 0 24 24"><path d="M3 6h18v3H3V6zm0 5h18v7H3v-7zm2 2v3h5v-3H5z"/></svg>
+      <span>Cartes</span>
+    </button>
+    <button class="nav-item" data-view="categories">
+      <svg viewBox="0 0 24 24"><path d="M4 4h7v7H4V4zm9 0h7v7h-7V4zM4 13h7v7H4v-7zm9 0h7v7h-7v-7z"/></svg>
+      <span>Catégories</span>
+    </button>
+    <button class="nav-item" data-view="people">
+      <svg viewBox="0 0 24 24"><path d="M12 12a4 4 0 100-8 4 4 0 000 8zm0 2c-4 0-8 2-8 4v2h16v-2c0-2-4-4-8-4z"/></svg>
+      <span>Personnes</span>
+    </button>
+  </nav>
+
+  <div class="sidebar-foot">
+    <div class="conn" id="conn-status">
+      <span class="dot"></span><span class="conn-label">Chargement…</span>
+    </div>
+    <button class="btn btn-ghost btn-full" id="refresh-btn">
+      <svg viewBox="0 0 24 24"><path d="M12 5V1L7 6l5 5V7a5 5 0 11-5 5H5a7 7 0 107-7z"/></svg>
+      Actualiser
+    </button>
+  </div>
+</aside>
+
+<!-- ============ MAIN ============ -->
+<div class="app">
+  <header class="topbar">
+    <button class="icon-btn menu-btn" id="menu-btn" aria-label="Menu">
+      <svg viewBox="0 0 24 24"><path d="M3 6h18v2H3V6zm0 5h18v2H3v-2zm0 5h18v2H3v-2z"/></svg>
+    </button>
+    <div class="topbar-title">
+      <h1 id="page-title">Vue d'ensemble</h1>
+      <p id="page-sub">Novembre 2026</p>
+    </div>
+    <div class="topbar-actions">
+      <span class="badge badge-demo" id="demo-badge" hidden>Mode démo — données fictives</span>
+      <button class="btn btn-primary" id="add-btn">
+        <svg viewBox="0 0 24 24"><path d="M11 5h2v6h6v2h-6v6h-2v-6H5v-2h6V5z"/></svg>
+        Nouvelle transaction
+      </button>
+    </div>
+  </header>
+
+  <main class="content">
+
+    <!-- ======= OVERVIEW ======= -->
+    <section class="view" id="view-overview">
+      <div class="kpi-grid">
+        <article class="kpi kpi-hero">
+          <span class="kpi-label">Solde total</span>
+          <strong class="kpi-value" id="kpi-total">—</strong>
+          <span class="kpi-hint" id="kpi-total-hint">Tous les comptes</span>
+        </article>
+        <article class="kpi">
+          <span class="kpi-label">Revenus (mois)</span>
+          <strong class="kpi-value kpi-in" id="kpi-income">—</strong>
+          <span class="kpi-hint" id="kpi-income-hint">—</span>
+        </article>
+        <article class="kpi">
+          <span class="kpi-label">Dépenses (mois)</span>
+          <strong class="kpi-value kpi-out" id="kpi-expense">—</strong>
+          <span class="kpi-hint" id="kpi-expense-hint">—</span>
+        </article>
+        <article class="kpi">
+          <span class="kpi-label">Épargne nette (mois)</span>
+          <strong class="kpi-value" id="kpi-savings">—</strong>
+          <span class="kpi-hint" id="kpi-savings-hint">Revenus − dépenses</span>
+        </article>
+        <article class="kpi">
+          <span class="kpi-label">Cash</span>
+          <strong class="kpi-value" id="kpi-cash">—</strong>
+          <span class="kpi-hint">Espèces disponibles</span>
+        </article>
+        <article class="kpi">
+          <span class="kpi-label">Banque</span>
+          <strong class="kpi-value" id="kpi-bank">—</strong>
+          <span class="kpi-hint">Tous comptes bancaires</span>
+        </article>
+      </div>
+
+      <div class="grid-2">
+        <article class="card">
+          <header class="card-head">
+            <h2>Revenus vs dépenses</h2>
+            <span class="card-sub">6 derniers mois</span>
+          </header>
+          <div class="chart-box"><canvas id="chart-monthly-flow"></canvas></div>
+        </article>
+        <article class="card">
+          <header class="card-head">
+            <h2>Dépenses par catégorie</h2>
+            <span class="card-sub">Mois en cours</span>
+          </header>
+          <div class="chart-box"><canvas id="chart-category"></canvas></div>
+        </article>
+      </div>
+
+      <div class="grid-2">
+        <article class="card">
+          <header class="card-head">
+            <h2>Dépenses par mois</h2>
+            <span class="card-sub">Tendance</span>
+          </header>
+          <div class="chart-box"><canvas id="chart-expense-trend"></canvas></div>
+        </article>
+        <article class="card">
+          <header class="card-head">
+            <h2>Moyens de paiement</h2>
+            <span class="card-sub">Mois en cours</span>
+          </header>
+          <div class="chart-box"><canvas id="chart-payment"></canvas></div>
+        </article>
+      </div>
+
+      <div class="grid-3">
+        <article class="card">
+          <header class="card-head"><h2>Par carte</h2></header>
+          <div class="chart-box chart-box-sm"><canvas id="chart-card"></canvas></div>
+        </article>
+        <article class="card">
+          <header class="card-head"><h2>Par compte</h2></header>
+          <div class="chart-box chart-box-sm"><canvas id="chart-account"></canvas></div>
+        </article>
+        <article class="card">
+          <header class="card-head"><h2>Top marchands</h2></header>
+          <div class="chart-box chart-box-sm"><canvas id="chart-merchant"></canvas></div>
+        </article>
+      </div>
+
+      <div class="grid-2">
+        <article class="card">
+          <header class="card-head">
+            <h2>Argent reçu par personne</h2>
+            <span class="card-sub">Toutes périodes</span>
+          </header>
+          <div class="chart-box chart-box-sm"><canvas id="chart-person"></canvas></div>
+        </article>
+        <article class="card">
+          <header class="card-head">
+            <h2>Dernières transactions</h2>
+            <button class="link-btn" data-goto="transactions">Tout voir →</button>
+          </header>
+          <div class="mini-table" id="recent-list"></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ======= TRANSACTIONS ======= -->
+    <section class="view" id="view-transactions" hidden>
+      <article class="card">
+        <div class="filters">
+          <div class="filter">
+            <label>Du</label>
+            <input type="date" id="f-from" />
+          </div>
+          <div class="filter">
+            <label>Au</label>
+            <input type="date" id="f-to" />
+          </div>
+          <div class="filter">
+            <label>Type</label>
+            <select id="f-type">
+              <option value="">Tous</option>
+              <option value="EXPENSE">Dépense</option>
+              <option value="INCOME">Revenu</option>
+              <option value="TRANSFER">Transfert</option>
+              <option value="WITHDRAWAL">Retrait</option>
+            </select>
+          </div>
+          <div class="filter">
+            <label>Catégorie</label>
+            <select id="f-category"><option value="">Toutes</option></select>
+          </div>
+          <div class="filter">
+            <label>Paiement</label>
+            <select id="f-payment">
+              <option value="">Tous</option>
+              <option value="CASH">Cash</option>
+              <option value="CARD">Carte</option>
+              <option value="BANK_TRANSFER">Virement</option>
+              <option value="OTHER">Autre</option>
+            </select>
+          </div>
+          <div class="filter">
+            <label>Carte</label>
+            <select id="f-card"><option value="">Toutes</option></select>
+          </div>
+          <div class="filter">
+            <label>Compte</label>
+            <select id="f-account"><option value="">Tous</option></select>
+          </div>
+          <div class="filter">
+            <label>Personne</label>
+            <select id="f-person"><option value="">Toutes</option></select>
+          </div>
+          <div class="filter filter-search">
+            <label>Recherche</label>
+            <input type="search" id="f-search" placeholder="description, marchand, montant…" />
+          </div>
+          <button class="btn btn-ghost" id="f-reset">Réinitialiser</button>
+        </div>
+
+        <div class="table-wrap">
+          <table class="table" id="txn-table">
+            <thead>
+              <tr>
+                <th class="sortable" data-sort="date">Date</th>
+                <th class="sortable" data-sort="type">Type</th>
+                <th class="sortable num" data-sort="amount">Montant</th>
+                <th>Catégorie</th>
+                <th>Description</th>
+                <th>Paiement</th>
+                <th>Carte</th>
+                <th>Compte</th>
+                <th>Personne</th>
+                <th class="center">Reçu</th>
+                <th>Statut</th>
+              </tr>
+            </thead>
+            <tbody id="txn-body"></tbody>
+          </table>
+        </div>
+        <div class="pager">
+          <span id="pager-info">—</span>
+          <div class="pager-btns">
+            <button class="btn btn-ghost" id="prev-page">← Préc.</button>
+            <button class="btn btn-ghost" id="next-page">Suiv. →</button>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- ======= ACCOUNTS ======= -->
+    <section class="view" id="view-accounts" hidden>
+      <div class="tile-grid" id="accounts-grid"></div>
+    </section>
+
+    <!-- ======= CARDS ======= -->
+    <section class="view" id="view-cards" hidden>
+      <div class="tile-grid" id="cards-grid"></div>
+    </section>
+
+    <!-- ======= CATEGORIES ======= -->
+    <section class="view" id="view-categories" hidden>
+      <div class="grid-2">
+        <article class="card">
+          <header class="card-head"><h2>Catégories de dépenses</h2></header>
+          <div class="list-rows" id="cat-expense"></div>
+        </article>
+        <article class="card">
+          <header class="card-head"><h2>Catégories de revenus</h2></header>
+          <div class="list-rows" id="cat-income"></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ======= PEOPLE ======= -->
+    <section class="view" id="view-people" hidden>
+      <article class="card">
+        <header class="card-head">
+          <h2>Personnes</h2>
+          <span class="card-sub">Argent reçu et liens</span>
+        </header>
+        <div class="table-wrap">
+          <table class="table">
+            <thead>
+              <tr><th>Nom</th><th>Reçu (total)</th><th>Nb opérations</th><th>Notes</th><th>Actif</th></tr>
+            </thead>
+            <tbody id="people-body"></tbody>
+          </table>
+        </div>
+      </article>
+    </section>
+
+  </main>
+</div>
+
+<!-- ============ DETAIL DRAWER ============ -->
+<div class="overlay" id="drawer-overlay" hidden></div>
+<aside class="drawer" id="drawer" hidden>
+  <header class="drawer-head">
+    <h2 id="drawer-title">Transaction</h2>
+    <button class="icon-btn" id="drawer-close" aria-label="Fermer">✕</button>
+  </header>
+  <div class="drawer-body" id="drawer-body"></div>
+  <footer class="drawer-foot">
+    <button class="btn btn-primary" id="drawer-edit">Modifier</button>
+    <button class="btn btn-danger-ghost" id="drawer-cancel">Annuler la transaction</button>
+  </footer>
+</aside>
+
+<!-- ============ EDIT MODAL ============ -->
+<div class="overlay" id="modal-overlay" hidden></div>
+<div class="modal" id="modal" hidden>
+  <header class="modal-head">
+    <h2 id="modal-title">Modifier la transaction</h2>
+    <button class="icon-btn" id="modal-close" aria-label="Fermer">✕</button>
+  </header>
+  <form id="txn-form" class="modal-body">
+    <input type="hidden" id="m-id" />
+    <div class="form-grid">
+      <div class="field">
+        <label for="m-type">Type *</label>
+        <select id="m-type" required>
+          <option value="EXPENSE">Dépense</option>
+          <option value="INCOME">Revenu</option>
+          <option value="TRANSFER">Transfert</option>
+          <option value="WITHDRAWAL">Retrait</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="m-amount">Montant *</label>
+        <input type="number" id="m-amount" step="0.001" min="0.001" required />
+      </div>
+      <div class="field">
+        <label for="m-date">Date *</label>
+        <input type="date" id="m-date" required />
+      </div>
+      <div class="field">
+        <label for="m-currency">Devise</label>
+        <input type="text" id="m-currency" value="TND" />
+      </div>
+      <div class="field">
+        <label for="m-category">Catégorie</label>
+        <select id="m-category"></select>
+      </div>
+      <div class="field">
+        <label for="m-subcategory">Sous-catégorie</label>
+        <input type="text" id="m-subcategory" />
+      </div>
+      <div class="field field-full">
+        <label for="m-description">Description</label>
+        <input type="text" id="m-description" />
+      </div>
+      <div class="field">
+        <label for="m-merchant">Marchand</label>
+        <input type="text" id="m-merchant" />
+      </div>
+      <div class="field">
+        <label for="m-payment">Moyen de paiement</label>
+        <select id="m-payment">
+          <option value="">—</option>
+          <option value="CASH">Cash</option>
+          <option value="CARD">Carte</option>
+          <option value="BANK_TRANSFER">Virement</option>
+          <option value="OTHER">Autre</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="m-card">Carte</label>
+        <select id="m-card"><option value="">—</option></select>
+      </div>
+      <div class="field">
+        <label for="m-account">Compte</label>
+        <select id="m-account"><option value="">—</option></select>
+      </div>
+      <div class="field" id="field-to-account">
+        <label for="m-to-account">Compte destination</label>
+        <select id="m-to-account"><option value="">—</option></select>
+      </div>
+      <div class="field">
+        <label for="m-person">Personne</label>
+        <select id="m-person"><option value="">—</option></select>
+      </div>
+      <div class="field">
+        <label for="m-source">Source (revenus)</label>
+        <input type="text" id="m-source" placeholder="salary, person, freelance…" />
+      </div>
+      <div class="field">
+        <label for="m-status">Statut</label>
+        <select id="m-status">
+          <option value="SAVED">Enregistrée</option>
+          <option value="PENDING">En attente</option>
+          <option value="CANCELLED">Annulée</option>
+          <option value="ERROR">Erreur</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="m-receipt-no">N° reçu / facture</label>
+        <input type="text" id="m-receipt-no" />
+      </div>
+    </div>
+    <p class="form-error" id="form-error" hidden></p>
+    <div class="modal-actions">
+      <button type="button" class="btn btn-ghost" id="modal-cancel">Annuler</button>
+      <button type="submit" class="btn btn-primary" id="modal-save">Enregistrer</button>
+    </div>
+  </form>
+</div>
+
+<div class="toast" id="toast" hidden></div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script src="js/config.js"></script>
+<script src="js/mock-data.js"></script>
+<script src="js/api.js"></script>
+<script src="js/charts.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
